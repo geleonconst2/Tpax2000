@@ -131,6 +131,18 @@ function render(){
   }
 }
 
+function getRBNameColor(b){
+  const t=timeLeft(b);
+
+  if(t===null)return '';
+
+  if(t<3600000)return '#ff3333';
+  if(t<=4*3600000)return '#3399ff';
+  if(t<=8*3600000)return '#55cc55';
+
+  return '';
+}
+
 function renderTable(){
   const q=$('#search').value.toLowerCase();
   const sort=$('#sort').value;
@@ -154,8 +166,11 @@ function renderTable(){
     return (x>y?1:x<y?-1:0)*(dir==='asc'?1:-1);
   });
 
-  $('#bossRows').innerHTML=list.map(b=>`<tr>
-    <td>${esc(b.name)}</td>
+  $('#bossRows').innerHTML=list.map(b=>{
+    const color=tab==='rb5261'?getRBNameColor(b):'';
+
+    return `<tr>
+    <td style="${color?`color:${color};font-weight:bold;`:''}">${esc(b.name)}</td>
     <td>${b.level}</td>
     <td>${esc(b.location)}</td>
     <td>${b.respawn_hours}h</td>
@@ -168,7 +183,8 @@ function renderTable(){
       <button class="kill" onclick="markKilled(${b.id})">Mark killed</button>
       <button class="delete" onclick="deleteBoss(${b.id})">Delete</button>
     </div></td>
-  </tr>`).join('');
+  </tr>`;
+  }).join('');
 }
 
 /* ОКНО ПОДТВЕРЖДЕНИЯ MARK KILLED */
