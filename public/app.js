@@ -71,8 +71,11 @@ function filtered(){
 
 function render(){
   $('#upcomingHours').classList.toggle('hidden',tab!=='upcoming');
-  allPanel.classList.toggle('hidden',tab!=='all');
-  cards.classList.toggle('hidden',tab==='all');
+
+  const tableTab=tab==='all'||tab==='rb5261';
+
+  allPanel.classList.toggle('hidden',!tableTab);
+  cards.classList.toggle('hidden',tableTab);
 
   let list=filtered();
 
@@ -94,7 +97,7 @@ function render(){
     });
   }
 
-  if(tab!=='all'){
+  if(tab==='active'||tab==='upcoming'){
     cards.innerHTML=list
       .sort((a,b)=>{
         const ta=timeLeft(a)-(tab==='upcoming'?4*3600000:0);
@@ -131,7 +134,13 @@ function renderTable(){
   const sort=$('#sort').value;
   const dir=$('#direction').value;
 
-  let list=filtered().filter(b=>
+  // All Bosses показывает всех боссов.
+  // RB 52–61 показывает только уровни от 52 до 61.
+  let list=tab==='rb5261'
+    ?bosses.filter(b=>Number(b.level)>=52&&Number(b.level)<=61)
+    :filtered();
+
+  list=list.filter(b=>
     (b.name+' '+b.location).toLowerCase().includes(q)
   );
 
@@ -200,7 +209,7 @@ function confirmKill(bossName){
         font-size:27px;
         font-weight:bold;
         margin-bottom:18px;
-      ">Дурак?</div>
+      ">Подтверждение</div>
 
       <div style="
         color:white;
@@ -450,7 +459,7 @@ async function enter(){
       );
     });
 
-    if(tab==='all')renderTable();
+    if(tab==='all'||tab==='rb5261')renderTable();
   },1000);
 
   setInterval(()=>{
