@@ -37,7 +37,7 @@ function timeLeft(b){
 
 function fmt(ms){
   if(ms===null)return 'Not killed yet';
-  if(ms<=0)return 'Ready';
+  if(ms<=0)return 'proebali';
 
   let s=Math.floor(ms/1000);
   let h=Math.floor(s/3600);
