@@ -126,7 +126,9 @@ function render(){
       }).join('')||'<p>No bosses found.</p>';
   }
 
-  renderTable();
+  if(tableTab){
+    renderTable();
+  }
 }
 
 function renderTable(){
@@ -134,8 +136,6 @@ function renderTable(){
   const sort=$('#sort').value;
   const dir=$('#direction').value;
 
-  // All Bosses показывает всех боссов.
-  // RB 52–61 показывает только уровни от 52 до 61.
   let list=tab==='rb5261'
     ?bosses.filter(b=>Number(b.level)>=52&&Number(b.level)<=61)
     :filtered();
@@ -452,14 +452,16 @@ async function enter(){
   }
 
   setInterval(()=>{
+    if(tab==='all'||tab==='rb5261'){
+      renderTable();
+    }
+
     document.querySelectorAll('[data-timer]').forEach(el=>{
       const b=bosses.find(x=>x.id===Number(el.dataset.timer));
       if(b)el.textContent=fmt(
         tab==='upcoming'?timeLeft(b)-4*3600000:timeLeft(b)
       );
     });
-
-    if(tab==='all'||tab==='rb5261')renderTable();
   },1000);
 
   setInterval(()=>{
